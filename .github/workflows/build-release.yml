@@ -27,8 +27,24 @@ jobs:
         with:
           packages: "platform-tools platforms;android-35 build-tools;35.0.0"
 
-      - name: Build debug APK
-        run: ./gradlew :app:assembleDebug
+      - name: Decode signing key
+        run: |
+          mkdir -p "$RUNNER_TEMP/signing"
+          printf '%s' "$GFN_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/signing/gfnqueue-release.jks"
+          chmod 600 "$RUNNER_TEMP/signing/gfnqueue-release.jks"
+        env:
+          GFN_KEYSTORE_BASE64: ${{ secrets.GFN_KEYSTORE_BASE64 }}
+
+      - name: Build signed release APK
+        run: ./gradlew :app:assembleRelease
+        env:
+          GFN_KEYSTORE_PATH: ${{ runner.temp }}/signing/gfnqueue-release.jks
+          GFN_KEYSTORE_PASSWORD: ${{ secrets.GFN_KEYSTORE_PASSWORD }}
+          GFN_KEY_ALIAS: ${{ secrets.GFN_KEY_ALIAS }}
+          GFN_KEY_PASSWORD: ${{ secrets.GFN_KEY_PASSWORD }}
+
+      - name: Prepare release APK
+        run: cp app/build/outputs/apk/release/app-release.apk GFNQueueOverlay-release.apk
 
       - name: Create release with APK
         if: startsWith(github.ref, 'refs/tags/')
@@ -37,10 +53,10 @@ jobs:
           tag_name: ${{ github.ref_name }}
           name: GFN Queue Overlay ${{ github.ref_name }}
           body: |
-            Android debug build of GFN Queue Overlay.
+            Signed Android release build of GFN Queue Overlay.
 
-            The APK is attached directly to this release.
-          files: app/build/outputs/apk/debug/app-debug.apk
+            The release APK is attached directly to this release.
+          files: GFNQueueOverlay-release.apk
           generate_release_notes: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
