@@ -1,118 +1,118 @@
 # GFN Queue Overlay
 
-Aplikacja Android napisana w Kotlinie z małą nakładką nad **GeForce NOW**. Wyświetla pozycję w kolejce, szacowany czas oczekiwania (ETA), lokalizację serwera oraz odległość od Polski.
+An Android app written in Kotlin with a small overlay on top of **GeForce NOW**. It displays queue position, estimated wait time (ETA), server location, and distance from Poland.
 
-Nazwa pakietu aplikacji: **`pl.xadix0wy.gfnqueue`**.
+Application package name: **`pl.xadix0wy.gfnqueue`**.
 
-![Zrzut ekranu aplikacji GFN Queue Overlay](telefon-screen.png)
+![Screenshot of the GFN Queue Overlay app](telefon-screen.png)
 
-## Autorstwo
+## Authorship
 
-Aplikacja została napisana w całości przez **Mistral 5 Nano**.
+The app was written entirely by **Mistral 5 Nano**.
 
-## Funkcje
+## Features
 
-- ogólne regiony: Europa, Ameryka i Azja oraz osobny wybór krajów;
-- automatyczne wykrywanie kraju użytkownika z alternatywą na podstawie regionu telefonu;
-- dla regionów ogólnych wybór najszybszego serwera według ETA;
-- przy zbliżonej kolejce preferowanie serwera bliżej Polski;
-- nazwy lokalizacji zamiast identyfikatorów serwerów, w tym rozróżnienie France 1 i France 2;
-- odległość geograficzna od Warszawy;
-- nakładka wyłącznie w GeForce NOW;
-- automatyczne chowanie podczas kolejki, ładowania i streamu gry;
-- działanie usługi w tle i automatyczne włączanie nakładki po konfiguracji;
-- odświeżanie danych co **90 sekund (1,5 minuty)** oraz natychmiastowe pobranie po pokazaniu nakładki;
-- ręczne ukrywanie i pokazywanie nakładki;
-- język polski i angielski z automatycznym wykrywaniem oraz ręcznym wyborem.
+- General regions: Europe, Americas, and Asia, plus individual country selection;
+- Automatic detection of the user's country, with a fallback based on the phone's region;
+- For general regions, selection of the fastest server based on ETA;
+- When queues are similar, preference for a server closer to Poland;
+- Location names instead of server identifiers, including differentiation between France 1 and France 2;
+- Geographic distance from Warsaw;
+- Overlay only in GeForce NOW;
+- Automatic hiding during queue waits, loading, and gameplay streams;
+- Background service operation and automatic overlay enabling after setup;
+- Data refresh every **90 seconds (1.5 minutes)** and an immediate fetch when the overlay is shown;
+- Manual overlay hiding and showing;
+- Polish and English with automatic detection and manual selection.
 
-## Wymagania
+## Requirements
 
-- Android 8.0 lub nowszy (minSdk 26);
-- Android 15 i targetSdk 35 dla najnowszych zabezpieczeń;
-- połączenie z internetem do pobierania danych z PrintedWaste.
+- Android 8.0 or newer (minSdk 26);
+- Android 15 and targetSdk 35 for the latest security features;
+- An internet connection to download data from PrintedWaste.
 
-## Kompilacja
+## Building
 
 ```bash
 cd ~/GFNQueueOverlay
 bash build.sh
 ```
 
-Wynik kompilacji:
+Build output:
 
 ```text
 ~/GFNQueueOverlay/GFNQueueOverlay-debug.apk
 ```
 
-Skrypt `build.sh` korzysta z narzędzi zapisanych w `~/.cache/pauza`:
+The `build.sh` script uses tools stored in `~/.cache/pauza`:
 
 - JDK 17,
 - Gradle 8.9,
 - Android SDK 35.
 
-Projekt można również otworzyć w Android Studio i skompilować przez Gradle.
+You can also open the project in Android Studio and build it with Gradle.
 
-## Instalacja przez Android Debug Bridge
+## Installation through Android Debug Bridge
 
-Przykład dla telefonu o numerze `ZT322QT8PF`:
+Example for a phone with serial number `ZT322QT8PF`:
 
 ```bash
 cd ~/GFNQueueOverlay
 adb -s ZT322QT8PF install -r GFNQueueOverlay-debug.apk
 ```
 
-Jeśli podłączony jest tylko jeden telefon, parametr `-s` można pominąć.
+If only one phone is connected, the `-s` parameter can be omitted.
 
-**Ważne:** `pl.xadix0wy.gfnqueue` jest nową nazwą pakietu. Instalacja nie jest aktualizacją starszej aplikacji o pakiecie `pl.prywatna.gfnqueue`.
+**Important:** `pl.xadix0wy.gfnqueue` is a new package name. Installing it is not an update of the older app with the package `pl.prywatna.gfnqueue`.
 
-## Pierwsza konfiguracja
+## First-time setup
 
-1. Zainstaluj i otwórz aplikację **GFN Queue**.
-2. Przyciskiem **Zezwól na nakładkę** otwórz systemowy ekran **Wyświetlanie nad innymi aplikacjami** i przyznaj zgodę.
-3. Włącz usługę **GFN Queue** w **Ustawieniach dostępności**.
-4. Aplikacja automatycznie wykrywa kraj. Można go zmienić ręcznie na liście rozwijanej regionu; ręczny wybór wyłącza automatyczne nadpisywanie.
-5. Opcjonalnie wybierz język i otwórz **GeForce NOW**.
+1. Install and open the **GFN Queue** app.
+2. Tap **Allow overlay** to open the system **Display over other apps** screen and grant permission.
+3. Enable the **GFN Queue** service in **Accessibility settings**.
+4. The app automatically detects your country. You can change it manually using the region drop-down list; manual selection disables automatic overriding.
+5. Optionally select a language and open **GeForce NOW**.
 
-Po nadaniu obu uprawnień nakładka włącza się automatycznie. Jeśli wcześniej została ręcznie ukryta, użyj przycisku **Pokaż nakładkę**.
+After granting both permissions, the overlay starts automatically. If it was previously hidden manually, use the **Show overlay** button.
 
-## Korzystanie
+## Usage
 
-- Nakładka pojawia się tylko wtedy, gdy GeForce NOW jest na pierwszym planie.
-- Znika po opuszczeniu GFN, podczas kolejki, ładowania i streamu gry.
-- Dane są odświeżane co 90 sekund. Zdarzenia w GFN nie powodują częstszego pobierania.
-- Przycisk **Ukryj** wyłącza nakładkę ręcznie i zapobiega jej automatycznemu ponownemu włączeniu.
-- Przycisk **Pokaż nakładkę** ponownie ją włącza.
+- The overlay appears only when GeForce NOW is in the foreground.
+- It disappears when you leave GFN, during queue waits, loading, and gameplay streams.
+- Data refreshes every 90 seconds. GFN events do not trigger more frequent downloads.
+- The **Hide** button manually disables the overlay and prevents it from being automatically re-enabled.
+- The **Show overlay** button re-enables it.
 
-### Język
+### Language
 
-Opcja **System** używa języka polskiego, gdy język telefonu to `pl`. W pozostałych przypadkach stosowany jest angielski. Można również ręcznie wybrać **Polski** lub **Angielski**. Zmiana dotyczy głównego ekranu i nakładki.
+The **System** option uses Polish when the phone's language is `pl`. In all other cases, English is used. You can also manually select **Polish** or **English**. The change applies to the main screen and the overlay.
 
-## Dane i wybór serwera
+## Data and server selection
 
-Dane pochodzą z publicznego adresu API:
+Data comes from the following public API address:
 
 ```text
 https://api.printedwaste.com/gfn/queue/
 ```
 
-Aplikacja ignoruje wpisy starsze niż 30 minut. Regiony ogólne wybierają serwer z najkrótszym ETA, a następnie uwzględniają kolejkę i odległość. Opcje krajowe wybierają najmniejszą kolejkę, a przy małej różnicy preferują krótszą odległość od Polski.
+The app ignores entries older than 30 minutes. General regions select the server with the shortest ETA, then consider queue length and distance. Country-specific options select the shortest queue and, when the difference is small, prefer a shorter distance from Poland.
 
-## Debugowanie
+## Debugging
 
 ```bash
 adb -s ZT322QT8PF logcat -c
 adb -s ZT322QT8PF logcat | grep -E 'GFNQueue|gfnqueue|AndroidRuntime'
 ```
 
-Tag dziennika usługi nakładki to `GFNQueueDebug`.
+The overlay service's log tag is `GFNQueueDebug`.
 
-## Prywatność i uprawnienia
+## Privacy and permissions
 
-- `INTERNET` — pobieranie danych o kolejkach.
-- `SYSTEM_ALERT_WINDOW` — wyświetlanie nakładki nad innymi aplikacjami.
-- Usługa dostępności — wykrywanie aplikacji na pierwszym planie oraz etykiet stanu GFN.
-- Wykrywanie kraju korzysta z `https://ipwho.is/`. Jeśli usługa nie odpowie, wykorzystywany jest region telefonu.
+- `INTERNET` — downloading queue data.
+- `SYSTEM_ALERT_WINDOW` — displaying the overlay over other apps.
+- Accessibility service — detecting the foreground app and GFN status labels.
+- Country detection uses `https://ipwho.is/`. If the service does not respond, the phone's region is used instead.
 
-Aplikacja analizuje etykiety, opisy i identyfikatory widoków. **Nie odczytuje treści gry** i nie ingeruje w rozgrywkę.
+The app analyzes labels, descriptions, and view identifiers. **It does not read game content** and does not interfere with gameplay.
 
-GeForce NOW i jego logo należą do NVIDIA. Aplikacja nie jest produktem ani usługą NVIDIA.
+GeForce NOW and its logo belong to NVIDIA. This app is not a product of, or service by, NVIDIA.
