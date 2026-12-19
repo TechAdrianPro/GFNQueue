@@ -1,0 +1,17 @@
+# Design
+
+## Direction
+
+Kompaktowa, ciemna nakładka do grania wieczorem: czytelna informacja o kolejce, jeden akcent koloru statusu i jeden widoczny przycisk ukrycia. Bez dekoracyjnych efektów i ozdobnych ikon.
+
+## Tokens
+
+- Tło: `#101418`; powierzchnia: `#1B232B`.
+- Tekst podstawowy: `#F4F7F8`; tekst pomocniczy: `#B8C4CC`.
+- Akcent: `#76E4A6`; ostrzeżenie: `#FFD166`; błąd: `#FF8A80`.
+- Odstępy: 8 dp; zaokrąglenia: 8–12 dp; minimalny cel dotyku: 48 dp.
+- Typografia: systemowa sans, rozmiary w sp.
+
+## States
+
+Ładowanie, dane, brak świeżych danych, błąd sieci i ukryta nakładka są osobno obsługiwane.
