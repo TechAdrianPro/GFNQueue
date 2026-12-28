@@ -8,4 +8,5 @@
     <color name="accent_dark">#102018</color>
     <color name="warning">#FFD166</color>
     <color name="error">#FF8A80</color>
+    <color name="divider">#24FFFFFF</color>
 </resources>

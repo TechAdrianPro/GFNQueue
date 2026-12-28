@@ -160,8 +160,9 @@ class OverlayAccessibilityService : AccessibilityService() {
 
     private fun showOverlay() {
         val view = LayoutInflater.from(this).inflate(R.layout.overlay_queue, null)
+        // Inflating without a parent drops the root's layout_width, so the window sets it.
         val params = WindowManager.LayoutParams(
-            WindowManager.LayoutParams.WRAP_CONTENT,
+            dp(OVERLAY_WIDTH_DP),
             WindowManager.LayoutParams.WRAP_CONTENT,
             WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
@@ -207,16 +208,14 @@ class OverlayAccessibilityService : AccessibilityService() {
         val region = preferences.getString(OverlayPreferences.REGION, OverlayPreferences.DEFAULT_REGION)
             ?: OverlayPreferences.DEFAULT_REGION
         val regionName = getString(ServerRegions.find(region).nameRes)
-        view.findViewById<TextView>(R.id.overlay_title).text = "GFN"
         view.findViewById<TextView>(R.id.overlay_queue).text = "—"
         view.findViewById<TextView>(R.id.overlay_eta).setText(R.string.overlay_loading)
-        view.findViewById<TextView>(R.id.overlay_server).text = "$regionName · PrintedWaste API"
+        view.findViewById<TextView>(R.id.overlay_server).text = regionName
         view.findViewById<TextView>(R.id.overlay_updated).text = ""
     }
 
     private fun renderSnapshot(snapshot: QueueSnapshot) {
         val view = overlayView ?: return
-        view.findViewById<TextView>(R.id.overlay_title).text = "GFN"
         view.findViewById<TextView>(R.id.overlay_queue).text = snapshot.queuePosition.toString()
         view.findViewById<TextView>(R.id.overlay_eta).text = "ETA ${formatEta(snapshot.etaSeconds)}"
         view.findViewById<TextView>(R.id.overlay_server).text =
@@ -263,6 +262,7 @@ class OverlayAccessibilityService : AccessibilityService() {
     companion object {
         private const val TAG = "GFNQueueDebug"
         private const val GFN_PACKAGE = "com.nvidia.geforcenow"
+        private const val OVERLAY_WIDTH_DP = 264
         private const val REFRESH_DELAY_MS = 90_000L
         private const val STATE_REFRESH_DEBOUNCE_MS = 250L
         private val BUSY_TEXT_KEYWORDS = listOf(

@@ -2,31 +2,22 @@
 <resources>
     <string name="app_name">GFN Queue</string>
     <string name="accessibility_description">Shows a compact GeForce NOW queue overlay only while GeForce NOW is in the foreground. It reads queue, loading, and stream view labels; it does not read game content.</string>
-    <string name="background_description">Runs in the background · overlay starts only in GeForce NOW</string>
-    <string name="main_subtitle">Queue and ETA over GeForce NOW</string>
     <string name="checking_permissions">Checking permissions…</string>
     <string name="allow_overlay">Allow overlay</string>
     <string name="enable_accessibility">Enable accessibility service</string>
-    <string name="region_distance_label">Region · from PL</string>
+    <string name="region_distance_label">Region</string>
     <string name="language_label">Language</string>
     <string name="refresh_data">Refresh data</string>
     <string name="loading_data">Loading data…</string>
-    <string name="show_overlay">Show overlay</string>
-    <string name="hide_overlay">Hide overlay</string>
-    <string name="overlay_permission_active">Overlay: permission granted</string>
-    <string name="accessibility_active">Accessibility service: active</string>
     <string name="permission_overlay_step">1/2 · Allow “Display over other apps”.</string>
     <string name="permission_accessibility_step">2/2 · Enable GFN Queue in Accessibility settings.</string>
-    <string name="ready_open_gfn">Ready · Open GeForce NOW to see the overlay.</string>
-    <string name="queue_status_format">%1$s\nQueue: %2$d\nETA: %3$s\nFrom PL: %4$s\nUpdated: %5$s</string>
     <string name="load_failed">Could not load data.\nCheck your connection and try again.</string>
-    <string name="overlay_hide">Hide</string>
     <string name="overlay_hide_description">Hide queue window</string>
     <string name="overlay_in_queue">in queue</string>
     <string name="overlay_loading">Loading…</string>
     <string name="overlay_no_data">No data</string>
     <string name="overlay_check_connection">Check connection</string>
-    <string name="overlay_updated_format">from PL %1$s · updated %2$s</string>
+    <string name="overlay_updated_format">%1$s from PL · updated %2$s</string>
     <string name="language_system">System</string>
     <string name="language_polish">Polish</string>
     <string name="language_english">English</string>
@@ -81,4 +72,8 @@
     <string name="location_south_korea">South Korea</string>
     <string name="location_thailand">Thailand</string>
     <string name="location_malaysia">Malaysia</string>
+    <string name="running_in_background">● Running in the background</string>
+    <string name="overlay_off">Overlay is off</string>
+    <string name="overlay_switch">Overlay in GeForce NOW</string>
+    <string name="allow_background">Allow running in the background</string>
 </resources>

@@ -5,13 +5,17 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.os.PowerManager
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
+import android.view.View
 import android.widget.ArrayAdapter
 import android.widget.Button
+import android.widget.ImageButton
 import android.widget.Spinner
+import android.widget.Switch
 import android.widget.TextView
 import java.util.concurrent.Executors
 
@@ -24,12 +28,16 @@ class MainActivity : Activity() {
     private lateinit var preferences: android.content.SharedPreferences
     private lateinit var regionSpinner: Spinner
     private lateinit var languageSpinner: Spinner
-    private lateinit var refreshButton: Button
-    private lateinit var queueStatus: TextView
+    private lateinit var refreshButton: ImageButton
+    private lateinit var queueServer: TextView
+    private lateinit var queuePosition: TextView
+    private lateinit var queueEta: TextView
+    private lateinit var queueDetails: TextView
+    private lateinit var batteryButton: Button
     private lateinit var permissionStatus: TextView
     private lateinit var overlayPermissionButton: Button
     private lateinit var accessibilityButton: Button
-    private lateinit var toggleOverlayButton: Button
+    private lateinit var overlaySwitch: Switch
     private var selectedRegion = OverlayPreferences.DEFAULT_REGION
     private var currentRegion = OverlayPreferences.DEFAULT_REGION
     private var currentLanguage = OverlayPreferences.DEFAULT_LANGUAGE
@@ -57,8 +65,12 @@ class MainActivity : Activity() {
         overlayPermissionButton = findViewById(R.id.overlay_permission)
         accessibilityButton = findViewById(R.id.accessibility)
         refreshButton = findViewById(R.id.refresh)
-        queueStatus = findViewById(R.id.queue_status)
-        toggleOverlayButton = findViewById(R.id.toggle_overlay)
+        queueServer = findViewById(R.id.queue_server)
+        queuePosition = findViewById(R.id.queue_position)
+        queueEta = findViewById(R.id.queue_eta)
+        queueDetails = findViewById(R.id.queue_details)
+        batteryButton = findViewById(R.id.battery)
+        overlaySwitch = findViewById(R.id.toggle_overlay)
         regionSpinner = findViewById(R.id.region_spinner)
         languageSpinner = findViewById(R.id.language_spinner)
 
@@ -69,7 +81,7 @@ class MainActivity : Activity() {
         }
         regionSpinner.adapter = ArrayAdapter(
             this,
-            android.R.layout.simple_spinner_item,
+            R.layout.spinner_value,
             regionNames,
         ).apply {
             setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
@@ -110,7 +122,7 @@ class MainActivity : Activity() {
         }
         languageSpinner.adapter = ArrayAdapter(
             this,
-            android.R.layout.simple_spinner_item,
+            R.layout.spinner_value,
             languageNames,
         ).apply {
             setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
@@ -139,7 +151,11 @@ class MainActivity : Activity() {
         overlayPermissionButton.setOnClickListener { openOverlaySettings() }
         accessibilityButton.setOnClickListener { openAccessibilitySettings() }
         refreshButton.setOnClickListener { refresh() }
-        toggleOverlayButton.setOnClickListener { toggleOverlay() }
+        overlaySwitch.setOnClickListener {
+            toggleOverlay()
+            updateControls()
+        }
+        batteryButton.setOnClickListener { requestBackgroundRun() }
         updateControls()
         refresh()
         detectCountry()
@@ -205,6 +221,21 @@ class MainActivity : Activity() {
         }
     }
 
+    // A direct request is fine for a sideloaded APK; without it some phones kill the service.
+    @android.annotation.SuppressLint("BatteryLife")
+    private fun requestBackgroundRun() {
+        try {
+            startActivity(
+                Intent(
+                    Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
+                    Uri.parse("package:$packageName"),
+                ),
+            )
+        } catch (error: ActivityNotFoundException) {
+            startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
+        }
+    }
+
     private fun toggleOverlay() {
         if (!Settings.canDrawOverlays(this)) {
             openOverlaySettings()
@@ -238,29 +269,29 @@ class MainActivity : Activity() {
             enabled = true
             OverlayAccessibilityService.requestUpdate()
         }
-        overlayPermissionButton.visibility = if (canDraw) android.view.View.GONE else android.view.View.VISIBLE
-        accessibilityButton.visibility = if (serviceRunning) android.view.View.GONE else android.view.View.VISIBLE
-        permissionStatus.visibility = if (ready) android.view.View.GONE else android.view.View.VISIBLE
-        overlayPermissionButton.text = if (canDraw) {
-            getString(R.string.overlay_permission_active)
-        } else {
-            getString(R.string.allow_overlay)
-        }
-        accessibilityButton.text = if (serviceRunning) {
-            getString(R.string.accessibility_active)
-        } else {
-            getString(R.string.enable_accessibility)
-        }
-        toggleOverlayButton.text = if (enabled) {
-            getString(R.string.hide_overlay)
-        } else {
-            getString(R.string.show_overlay)
-        }
-        permissionStatus.text = when {
-            !canDraw -> getString(R.string.permission_overlay_step)
-            !serviceRunning -> getString(R.string.permission_accessibility_step)
-            else -> getString(R.string.ready_open_gfn)
-        }
+        overlayPermissionButton.visibility = if (canDraw) View.GONE else View.VISIBLE
+        accessibilityButton.visibility = if (serviceRunning) View.GONE else View.VISIBLE
+        val power = getSystemService(PowerManager::class.java)
+        batteryButton.visibility =
+            if (ready && !power.isIgnoringBatteryOptimizations(packageName)) View.VISIBLE else View.GONE
+        overlaySwitch.isChecked = ready && enabled
+        permissionStatus.setTextColor(
+            getColor(
+                when {
+                    !ready -> R.color.warning
+                    enabled -> R.color.accent
+                    else -> R.color.text_secondary
+                },
+            ),
+        )
+        permissionStatus.text = getString(
+            when {
+                !canDraw -> R.string.permission_overlay_step
+                !serviceRunning -> R.string.permission_accessibility_step
+                enabled -> R.string.running_in_background
+                else -> R.string.overlay_off
+            },
+        )
     }
 
     private fun refresh() {
@@ -271,18 +302,18 @@ class MainActivity : Activity() {
         refreshPending = false
         loading = true
         refreshButton.isEnabled = false
-        queueStatus.setTextColor(getColor(R.color.text_primary))
-        queueStatus.setText(R.string.loading_data)
+        showQueueMessage(R.string.loading_data, R.color.text_secondary)
         val region = selectedRegion
         executor.execute {
             try {
                 val snapshot = repository.fetch(region)
                 handler.post {
-                    queueStatus.text = getString(
-                        R.string.queue_status_format,
-                        ServerGeo.locationFromServer(this@MainActivity, snapshot.serverId),
-                        snapshot.queuePosition,
-                        formatEta(snapshot.etaSeconds),
+                    queueServer.setTextColor(getColor(R.color.text_secondary))
+                    queueServer.text = ServerGeo.locationFromServer(this@MainActivity, snapshot.serverId)
+                    queuePosition.text = snapshot.queuePosition.toString()
+                    queueEta.text = "ETA ${formatEta(snapshot.etaSeconds)}"
+                    queueDetails.text = getString(
+                        R.string.overlay_updated_format,
                         formatDistance(snapshot.distanceKm),
                         formatUpdated(snapshot.updatedAt),
                     )
@@ -290,12 +321,19 @@ class MainActivity : Activity() {
                 }
             } catch (error: Exception) {
                 handler.post {
-                    queueStatus.setTextColor(getColor(R.color.error))
-                    queueStatus.setText(R.string.load_failed)
+                    showQueueMessage(R.string.load_failed, R.color.error)
                     finishRefresh()
                 }
             }
         }
+    }
+
+    private fun showQueueMessage(message: Int, color: Int) {
+        queueServer.setTextColor(getColor(color))
+        queueServer.setText(message)
+        queuePosition.text = "—"
+        queueEta.text = ""
+        queueDetails.text = ""
     }
 
     private fun finishRefresh() {
