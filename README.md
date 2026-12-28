@@ -35,6 +35,16 @@ Application package name: **`pl.xadix0wy.gfnqueue`**.
 - Manual overlay hiding and showing;
 - Polish and English with automatic detection and manual selection.
 
+## Chrome extension (desktop)
+
+The `extension/` folder shows the same overlay on the GeForce NOW web client, `play.geforcenow.com`.
+
+1. Download the repository and open `chrome://extensions`.
+2. Turn on **Developer mode**, choose **Load unpacked** and select the `extension` folder.
+3. Reload the GeForce NOW tab. The toolbar icon opens region, language and overlay settings.
+
+The overlay hides during the game stream and on queue screens. Queue screen detection relies on page text and may need adjusting.
+
 ## Requirements
 
 - Android 8.0 or newer (minSdk 26);
