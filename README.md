@@ -45,6 +45,16 @@ The `extension/` folder shows the same overlay on the GeForce NOW web client, `p
 
 The overlay hides during the game stream and on queue screens. Queue screen detection relies on page text and may need adjusting.
 
+## Tampermonkey userscript
+
+The same overlay as a single file: `userscript/gfn-queue.user.js`.
+
+1. Install Tampermonkey in the browser. In Chrome, also allow user scripts in the extension's details.
+2. Create a new script in Tampermonkey, paste the file contents and save.
+3. Reload the GeForce NOW tab. Overlay, region and language are in the Tampermonkey menu.
+
+Use either the extension or the userscript, not both. After changing files in `extension/`, run `python3 userscript/build.py`.
+
 ## Requirements
 
 - Android 8.0 or newer (minSdk 26);
