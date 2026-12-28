@@ -20,7 +20,7 @@ function show() {
   host.id = "gfn-queue-overlay";
   root = host.attachShadow({ mode: "open" });
   root.innerHTML = `<style>
-    .card { position: fixed; top: 80px; right: 16px; z-index: 2147483647; width: 264px; box-sizing: border-box;
+    .card { position: fixed; top: 80px; right: 16px; z-index: 2147483647; width: 304px; box-sizing: border-box;
       padding: 4px 0 8px 14px; border-radius: 14px; background: #101418ed; color: #f4f7f8;
       font: 14px system-ui, sans-serif; font-variant-numeric: tabular-nums; }
     .row { display: flex; align-items: center; }
