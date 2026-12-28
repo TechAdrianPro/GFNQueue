@@ -14,7 +14,7 @@ Kompaktowa, ciemna nakładka do grania wieczorem: czytelna informacja o kolejce,
 
 ## Układ (2.0)
 
-- Nakładka 228 dp: numer w kolejce, separator, ETA i serwer, przycisk ×; pod spodem odległość i godzina.
+- Nakładka 264 dp: numer w kolejce, separator, ETA i serwer, przycisk ×; pod spodem odległość i godzina.
 - Ekran główny: status, karta kolejki, region, język, jeden przełącznik. Przyciski uprawnień widoczne tylko, gdy czegoś brakuje.
 
 ## States

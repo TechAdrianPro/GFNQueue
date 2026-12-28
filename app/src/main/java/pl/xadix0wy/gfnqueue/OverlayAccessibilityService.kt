@@ -160,8 +160,9 @@ class OverlayAccessibilityService : AccessibilityService() {
 
     private fun showOverlay() {
         val view = LayoutInflater.from(this).inflate(R.layout.overlay_queue, null)
+        // Inflating without a parent drops the root's layout_width, so the window sets it.
         val params = WindowManager.LayoutParams(
-            WindowManager.LayoutParams.WRAP_CONTENT,
+            dp(OVERLAY_WIDTH_DP),
             WindowManager.LayoutParams.WRAP_CONTENT,
             WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
@@ -261,6 +262,7 @@ class OverlayAccessibilityService : AccessibilityService() {
     companion object {
         private const val TAG = "GFNQueueDebug"
         private const val GFN_PACKAGE = "com.nvidia.geforcenow"
+        private const val OVERLAY_WIDTH_DP = 264
         private const val REFRESH_DELAY_MS = 90_000L
         private const val STATE_REFRESH_DEBOUNCE_MS = 250L
         private val BUSY_TEXT_KEYWORDS = listOf(
