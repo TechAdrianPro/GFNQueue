@@ -1,0 +1,17 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  body { width: 280px; margin: 0; padding: 16px; background: #101418; color: #f4f7f8; font: 14px system-ui, sans-serif; }
+  h1 { font-size: 18px; margin: 0 0 8px; }
+  label { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 48px; border-bottom: 1px solid #ffffff24; }
+  select { max-width: 190px; background: #1b232b; color: #f4f7f8; border: 0; border-radius: 8px; padding: 6px; }
+  input { width: 20px; height: 20px; accent-color: #76e4a6; }
+</style>
+<h1>GFN Queue</h1>
+<label><span id="overlayText"></span><input type="checkbox" id="enabled"></label>
+<label><span id="regionText"></span><select id="region"></select></label>
+<label><span id="languageText"></span><select id="language">
+  <option value="system"></option><option value="pl">Polski</option><option value="en">English</option>
+</select></label>
+<script src="shared.js"></script>
+<script src="popup.js"></script>
