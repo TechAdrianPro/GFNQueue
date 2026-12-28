@@ -2,31 +2,22 @@
 <resources>
     <string name="app_name">GFN Queue</string>
     <string name="accessibility_description">Pokazuje małą nakładkę z kolejką GeForce NOW tylko gdy GeForce NOW jest na pierwszym planie. Analizuje etykiety kolejki, ładowania i streamu; nie odczytuje treści gry.</string>
-    <string name="background_description">Działa w tle · nakładka włącza się tylko w GeForce NOW</string>
-    <string name="main_subtitle">Kolejka i ETA nad GeForce NOW</string>
     <string name="checking_permissions">Sprawdzanie uprawnień…</string>
     <string name="allow_overlay">Zezwól na nakładkę</string>
     <string name="enable_accessibility">Włącz usługę dostępności</string>
-    <string name="region_distance_label">Region · od PL</string>
+    <string name="region_distance_label">Region</string>
     <string name="language_label">Język</string>
     <string name="refresh_data">Odśwież dane</string>
     <string name="loading_data">Pobieranie danych…</string>
-    <string name="show_overlay">Pokaż nakładkę</string>
-    <string name="hide_overlay">Ukryj nakładkę</string>
-    <string name="overlay_permission_active">Nakładka: zezwolenie aktywne</string>
-    <string name="accessibility_active">Usługa dostępności: aktywna</string>
     <string name="permission_overlay_step">1/2 · Zezwól na „Wyświetlanie nad innymi aplikacjami”.</string>
     <string name="permission_accessibility_step">2/2 · Włącz usługę GFN Queue w ustawieniach dostępności.</string>
-    <string name="ready_open_gfn">Gotowe · Otwórz GeForce NOW, aby zobaczyć nakładkę.</string>
-    <string name="queue_status_format">%1$s\nKolejka: %2$d\nETA: %3$s\nOd PL: %4$s\nAktualizacja: %5$s</string>
     <string name="load_failed">Nie udało się pobrać danych.\nSprawdź połączenie i spróbuj ponownie.</string>
-    <string name="overlay_hide">Ukryj</string>
     <string name="overlay_hide_description">Ukryj okienko kolejki</string>
     <string name="overlay_in_queue">w kolejce</string>
     <string name="overlay_loading">Ładowanie…</string>
     <string name="overlay_no_data">Brak danych</string>
     <string name="overlay_check_connection">Sprawdź połączenie</string>
-    <string name="overlay_updated_format">od PL %1$s · akt. %2$s</string>
+    <string name="overlay_updated_format">%1$s od PL · akt. %2$s</string>
     <string name="language_system">System</string>
     <string name="language_polish">Polski</string>
     <string name="language_english">Angielski</string>
@@ -81,4 +72,8 @@
     <string name="location_south_korea">Korea Południowa</string>
     <string name="location_thailand">Tajlandia</string>
     <string name="location_malaysia">Malezja</string>
+    <string name="running_in_background">● Działa w tle</string>
+    <string name="overlay_off">Nakładka wyłączona</string>
+    <string name="overlay_switch">Nakładka w GeForce NOW</string>
+    <string name="allow_background">Pozwól działać w tle</string>
 </resources>

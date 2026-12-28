@@ -1,14 +1,24 @@
-# GFN Queue Overlay
+# GFN Queue Overlay 2.0
 
 An Android app written in Kotlin with a small overlay on top of **GeForce NOW**. It displays queue position, estimated wait time (ETA), server location, and distance from Poland.
 
 Application package name: **`pl.xadix0wy.gfnqueue`**.
 
-![Screenshot of the GFN Queue Overlay app](telefon-screen.png)
+## What's new in 2.0
+
+- Compact overlay, about half the height, with the same information;
+- Simpler main screen: queue card, region, language and a single overlay switch;
+- ETA without seconds;
+- Button to exempt the app from battery optimization, to lower the chance of the system stopping it in the background.
+
+![Version 1.0 on a phone](telefon-screen.png)
+
+*The screenshot above shows version 1.0, before the redesign.*
 
 ## Authorship
 
-The app was written entirely by **Mistral 5 Nano**.
+- Version 2.0 (redesign and background operation): written by **Claude Sonnet 5.6**.
+- Version 1.0: written by **Mistral 5 Nano**.
 
 ## Features
 
@@ -73,15 +83,17 @@ If only one phone is connected, the `-s` parameter can be omitted.
 4. The app automatically detects your country. You can change it manually using the region drop-down list; manual selection disables automatic overriding.
 5. Optionally select a language and open **GeForce NOW**.
 
-After granting both permissions, the overlay starts automatically. If it was previously hidden manually, use the **Show overlay** button.
+6. Tap **Allow running in the background** and confirm the system dialog.
+
+After granting both permissions, the overlay starts automatically. If it was previously hidden manually, turn on the **Overlay in GeForce NOW** switch.
 
 ## Usage
 
 - The overlay appears only when GeForce NOW is in the foreground.
 - It disappears when you leave GFN, during queue waits, loading, and gameplay streams.
 - Data refreshes every 90 seconds. GFN events do not trigger more frequent downloads.
-- The **Hide** button manually disables the overlay and prevents it from being automatically re-enabled.
-- The **Show overlay** button re-enables it.
+- The **×** button manually disables the overlay and prevents it from being automatically re-enabled.
+- The **Overlay in GeForce NOW** switch re-enables it.
 
 ### Language
 
@@ -110,6 +122,7 @@ The overlay service's log tag is `GFNQueueDebug`.
 
 - `INTERNET` — downloading queue data.
 - `SYSTEM_ALERT_WINDOW` — displaying the overlay over other apps.
+- `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` — optional, keeps the service running in the background.
 - Accessibility service — detecting the foreground app and GFN status labels.
 - Country detection uses `https://ipwho.is/`. If the service does not respond, the phone's region is used instead.
 

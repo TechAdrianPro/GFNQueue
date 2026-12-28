@@ -207,16 +207,14 @@ class OverlayAccessibilityService : AccessibilityService() {
         val region = preferences.getString(OverlayPreferences.REGION, OverlayPreferences.DEFAULT_REGION)
             ?: OverlayPreferences.DEFAULT_REGION
         val regionName = getString(ServerRegions.find(region).nameRes)
-        view.findViewById<TextView>(R.id.overlay_title).text = "GFN"
         view.findViewById<TextView>(R.id.overlay_queue).text = "—"
         view.findViewById<TextView>(R.id.overlay_eta).setText(R.string.overlay_loading)
-        view.findViewById<TextView>(R.id.overlay_server).text = "$regionName · PrintedWaste API"
+        view.findViewById<TextView>(R.id.overlay_server).text = regionName
         view.findViewById<TextView>(R.id.overlay_updated).text = ""
     }
 
     private fun renderSnapshot(snapshot: QueueSnapshot) {
         val view = overlayView ?: return
-        view.findViewById<TextView>(R.id.overlay_title).text = "GFN"
         view.findViewById<TextView>(R.id.overlay_queue).text = snapshot.queuePosition.toString()
         view.findViewById<TextView>(R.id.overlay_eta).text = "ETA ${formatEta(snapshot.etaSeconds)}"
         view.findViewById<TextView>(R.id.overlay_server).text =

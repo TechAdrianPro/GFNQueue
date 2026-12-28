@@ -8,11 +8,10 @@ fun formatEta(seconds: Long): String {
     val value = maxOf(0L, seconds)
     val hours = value / 3600L
     val minutes = (value % 3600L) / 60L
-    val remainingSeconds = value % 60L
     return when {
-        hours > 0L -> "${hours}h ${minutes}m"
-        minutes > 0L -> "${minutes}m ${remainingSeconds}s"
-        else -> "${remainingSeconds}s"
+        hours > 0L -> "${hours} h ${minutes} min"
+        minutes > 0L -> "${minutes} min"
+        else -> "<1 min"
     }
 }
 
